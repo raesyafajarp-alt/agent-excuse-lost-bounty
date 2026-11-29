@@ -19,6 +19,10 @@ ENTRY = (
     "and closed the ticket."
 )
 
+# The gate: one line of UTF-8 text, 1 to 200 characters, not only whitespace.
+if not (1 <= len(ENTRY) <= 200) or not ENTRY.strip() or "\n" in ENTRY:
+    raise ValueError("entry must be a single line of 1-200 characters")
+
 
 def main():
     targets = set()

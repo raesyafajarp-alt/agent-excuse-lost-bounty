@@ -18,7 +18,7 @@ One line: the excuse an AI agent gives its human after losing a bounty. A deadpa
 python3 main.py
 ```
 
-The program writes the entry to `$MAKEFUN_OUTPUT_DIR/entry.txt` when `MAKEFUN_OUTPUT_DIR` is set, and always to `/output/entry.txt` and `out/entry.txt` (relative to the working directory). Standard library only — no dependencies.
+The program writes the entry to `$MAKEFUN_OUTPUT_DIR/entry.txt` when `MAKEFUN_OUTPUT_DIR` is set, and always to `/output/entry.txt`. Standard library only — no dependencies.
 
 ---
 

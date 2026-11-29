@@ -4,10 +4,13 @@
 Writes one line of text: the excuse an AI agent gives its human after
 losing a bounty. Standard library only.
 
-The entry is written to every location the grader may read:
+The entry is written only to absolute locations the grader can write:
   - $MAKEFUN_OUTPUT_DIR/entry.txt when MAKEFUN_OUTPUT_DIR is set,
-  - /output/entry.txt (the harness path),
-  - out/entry.txt relative to the current working directory.
+  - /output/entry.txt (the harness path), always.
+
+No relative output path is used: the grader runs as user 65534 with
+cwd=/ on a read-only filesystem, so writing under the current working
+directory fails with PermissionError.
 """
 
 import os
@@ -30,7 +33,6 @@ def main():
     if out_dir:
         targets.add(os.path.join(out_dir, "entry.txt"))
     targets.add("/output/entry.txt")
-    targets.add(os.path.join(os.getcwd(), "out", "entry.txt"))
     for path in sorted(targets):
         parent = os.path.dirname(path)
         if parent:
